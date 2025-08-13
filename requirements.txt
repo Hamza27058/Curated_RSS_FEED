@@ -1,4 +1,5 @@
 feedparser
 requests
 python-dotenv
-
+fastapi
+uvicorn[standard]

@@ -5,7 +5,7 @@ import feedparser
 import requests
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-import sys
+import sys,os,io
 
 # Load configuration from config.py
 project_root = str(Path(__file__).parent.parent.parent.parent)
@@ -13,7 +13,8 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from app.config import settings
-
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
 # Constants
 SOURCE_FEED = "https://www.bleepingcomputer.com/feed/"
 CACHE_FILE = Path(__file__).parent / ".seen_entries_bleeping.json"

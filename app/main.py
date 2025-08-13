@@ -1,4 +1,10 @@
-from services.curated_rss_services.runner import run_cli
+from fastapi import FastAPI
+from app.api.router import api_router
 
-if __name__ == "__main__":
-    run_cli()
+app = FastAPI(
+    title="Curated rss feeds",
+    version="1.0.0",
+    description="Curated rss feeds",
+)
+
+app.include_router(api_router, prefix="/api/v1")

@@ -5,7 +5,7 @@ import requests
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-import sys
+import sys,os,io
 import feedparser
 import base64
 from xml.etree.ElementTree import Element, SubElement, tostring
@@ -16,7 +16,8 @@ if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from app.config import settings
-
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
 # Constants
 SOURCE_FEED = settings.RSS_FEEDS.get("darkreading", "https://www.darkreading.com/rss.xml")
 CACHE_FILE = Path(__file__).parent / ".seen_entries_darkreading.json"

@@ -266,9 +266,9 @@ The `check_acknowledgments.py` script provides continuous monitoring of Slack me
 ### Usage
 
 ```bash
-python main.py
+uvicorn app.main:app --reload --env-file .env
 ```
-Choose number between 1 and 6 
+
 **TO TEST IT**
 Choose number 6 (check_acknowledgments)
 ### How It Works

@@ -4,13 +4,14 @@ import requests
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-import sys
+import sys,os,io
 project_root = str(Path(__file__).parent.parent.parent.parent)
 if project_root not in sys.path:
     sys.path.insert(0, project_root)
 
 from app.config import Settings as cfg
-
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
 MAPPING_FILE = Path(__file__).parent / ".message_ticket_mappings.json"
 
 # ----------------------------------------------------------
