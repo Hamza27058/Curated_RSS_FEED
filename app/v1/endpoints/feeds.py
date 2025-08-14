@@ -51,9 +51,3 @@ def run_single(name: str):
     return {"feed": name, "output": _run(FEEDS[name])}
 
 
-@router.post("/_all")
-def run_all():
-    results = {}
-    for name, script in FEEDS.items():
-        results[name] = _run(script)
-    return {"all": results}
