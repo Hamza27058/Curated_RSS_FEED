@@ -97,7 +97,49 @@ To set up the Slack bot for this system:
 
 Create a JIRA epic in your security project (e.g., "ABC-123") that will serve as the parent for all security alert tickets.
 
+## Run with Docker
 
+This project can be started locally in Docker. The container uses FastAPI and exposes the API on port 8000.
+
+### 1. Prepare environment variables
+
+Create a `.env` file in the project root with the same variables shown above, for example:
+
+```bash
+SLACK_BOT_TOKEN=your-slack-token
+SLACK_CHANNEL_ID=C1234567890
+JIRA_URL=https://your-domain.atlassian.net
+JIRA_EMAIL=your-email@company.com
+JIRA_API_TOKEN=your-jira-api-token
+JIRA_EPIC_KEY=ABC-123
+JIRA_PROJECT_KEY=ABC
+```
+
+You can also set the optional RSS feed URLs if you want to override the defaults.
+
+### 2. Start the app with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+The API will be available at:
+
+- http://localhost:8000
+- http://localhost:8000/docs
+
+To stop it:
+
+```bash
+docker compose down
+```
+
+### 3. Run a single container manually
+
+```bash
+docker build -t curated-rss-feeds .
+docker run --rm -p 8000:8000 --env-file .env curated-rss-feeds
+```
 
 ## How It Works
 
